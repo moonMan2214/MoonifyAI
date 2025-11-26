@@ -109,7 +109,7 @@
   </div>
 </main>
 <form id="chat-form" class="chat-form">
-  <input type="text" id="user-input" placeholder="Ask Cravex AI…" autocomplete="off" class="user-input">
+  <input type="text" id="user-input" placeholder="Ask Moonify AI…" autocomplete="off" class="user-input">
   <button type="submit" id="send-button" class="send-button">Send</button>
 </form>
 <script>
@@ -121,10 +121,6 @@ let history = [];
 
 const scroll = () => chat.scrollTop = chat.scrollHeight;
 const md = t => t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" class="underline">$1</a>');
-const luau = c => c.replace(/(".*?")|('.*?')/g,'<span class="token-string">$&</span>')
-                    .replace(/(\b\d+(\.\d+)?\b)/g,'<span class="token-number">$&</span>')
-                    .replace(/(--.*)/g,'<span class="token-comment">$&</span>')
-                    .replace(/\b(local|function|if|then|else|elseif|end|for|in|do|while|repeat|until|return|break|and|or|not)\b/g,'<span class="token-keyword">$1</span>');
 
 const createBubble = (role, text) => {
   const wrap = document.createElement('div');
@@ -132,7 +128,7 @@ const createBubble = (role, text) => {
   wrap.innerHTML = `
     <div class="avatar">${role==='user'?'U':''}</div>
     <div class="bubble">
-      <div class="role">${role==='user'?'You':'Cravex'}</div>
+      <div class="role">${role==='user'?'You':'Moonify AI'}</div>
       <div class="content">${md(text)}</div>
     </div>`;
   chat.insertBefore(wrap, load);
@@ -155,14 +151,18 @@ const send = async () => {
   scroll();
   load.classList.remove('hidden'); btn.disabled=true; btn.textContent='…';
   const content = createBubble('assistant',''); scroll();
-  
+
   try {
+    // ⚠️ Never expose your API key in frontend code. Use a server proxy!
     const res = await fetch('https://api.openai.com/v1/chat/completions',{
       method:'POST',
-      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer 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'  },
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer YOUR_OPENAI_KEY'
+      },
       body:JSON.stringify({
-        model:'gpt-4.1-mini', // or gpt-4.1-turbo
-        messages:[{role:'system', content:"You are Cravex AI—ultra-concise Luau expert. Return ONLY code in ```luau``` or a one-line answer."}, ...history.map(h=>({role:h.role, content:h.content}))]
+        model:'gpt-4.1-mini',
+        messages:[{role:'system', content:"You are Moonify AI—ultra-concise Luau expert. Return ONLY code in ```luau``` or a one-line answer."}, ...history.map(h=>({role:h.role, content:h.content}))]
       })
     });
     const data = await res.json();
@@ -176,11 +176,15 @@ const send = async () => {
   }
 };
 
-window.addEventListener('DOMContentLoaded',()=>{ setTimeout(()=>{ createBubble('assistant',"Hey! I'm <strong>Cravex AI</strong> — your Luau wizard. Drop a script idea!"); scroll(); },200); });
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    createBubble('assistant',"Hey! I'm <strong>Moonify AI</strong> — your Luau wizard. Drop a script idea!");
+    scroll();
+  },200);
+});
 
 document.getElementById('chat-form').onsubmit = e=>{ e.preventDefault(); send(); };
 inp.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
 </script>
 </body>
 </html>
-
