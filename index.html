@@ -159,7 +159,7 @@ const send = async () => {
   try {
     const res = await fetch('https://api.openai.com/v1/chat/completions',{
       method:'POST',
-      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer YOUR_OPENAI_API_KEY' },
+      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer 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'  },
       body:JSON.stringify({
         model:'gpt-4.1-mini', // or gpt-4.1-turbo
         messages:[{role:'system', content:"You are Cravex AI—ultra-concise Luau expert. Return ONLY code in ```luau``` or a one-line answer."}, ...history.map(h=>({role:h.role, content:h.content}))]
@@ -183,3 +183,4 @@ inp.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preve
 </script>
 </body>
 </html>
+
